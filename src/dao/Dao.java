@@ -15,4 +15,7 @@ public interface Dao {
 	public boolean insertEmployee(Employee employee);
 	public boolean writeInventory(ArrayList<Product> inventory);
 	public ArrayList<Product> getInventory();
+	public void deleteProduct(int productId);
+	public void addProduct(Product product);
+	public void updateProduct(Product product);
 }

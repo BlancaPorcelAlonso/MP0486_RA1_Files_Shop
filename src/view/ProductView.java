@@ -20,7 +20,7 @@ import model.Product;
 import model.Amount;
 import utils.Constants;
 
-public class ProductView extends JDialog implements ActionListener{
+public class ProductView extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	private Shop shop;
@@ -33,101 +33,97 @@ public class ProductView extends JDialog implements ActionListener{
 	private final JPanel contentPanel = new JPanel();
 
 	/**
-	 * Launch the application.
-	 */
-//	public static void main(String[] args) {
-//		try {
-//			ProductView dialog = new ProductView();
-//			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-//			dialog.setVisible(true);
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//		}
-//	}
-
-	/**
 	 * Create the dialog.
 	 */
 	public ProductView(Shop shop, int option) {
 		this.shop = shop;
 		this.option = option;
-		
+
 		// main configuration dialog
 		switch (option) {
 		case Constants.OPTION_ADD_PRODUCT:
-			setTitle("Añadir Producto");			
+			setTitle("Añadir Producto");
 			break;
+
 		case Constants.OPTION_ADD_STOCK:
-			setTitle("Añadir Stock");			
+			setTitle("Añadir Stock");
 			break;
+
 		case Constants.OPTION_REMOVE_PRODUCT:
-			setTitle("Eliminar Producto");			
-			break;		
+			setTitle("Eliminar Producto");
+			break;
 
 		default:
 			break;
 		}
+
 		setBounds(100, 100, 450, 300);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
-		
+
 		// name section
 		JLabel lblName = new JLabel("Nombre producto:");
 		lblName.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblName.setBounds(33, 10, 119, 19);
 		contentPanel.add(lblName);
+
 		textFieldName = new JTextField();
 		textFieldName.setHorizontalAlignment(SwingConstants.RIGHT);
 		textFieldName.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		textFieldName.setBounds(169, 10, 136, 25);
 		contentPanel.add(textFieldName);
-		textFieldName.setColumns(10);		
-		
+		textFieldName.setColumns(10);
+
 		// stock section
 		JLabel lblStock = new JLabel("Stock producto:");
 		lblStock.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblStock.setBounds(33, 50, 119, 19);
 		contentPanel.add(lblStock);
+
 		textFieldStock = new JTextField();
 		textFieldStock.setHorizontalAlignment(SwingConstants.RIGHT);
 		textFieldStock.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		textFieldStock.setBounds(169, 50, 136, 25);
 		contentPanel.add(textFieldStock);
 		textFieldStock.setColumns(10);
-		if (option == Constants.OPTION_ADD_PRODUCT || option == Constants.OPTION_ADD_STOCK) {
+
+		if (option == Constants.OPTION_ADD_PRODUCT 
+				|| option == Constants.OPTION_ADD_STOCK) {
 			lblStock.setVisible(true);
-			textFieldStock.setVisible(true);			
-		}else {
+			textFieldStock.setVisible(true);
+		} else {
 			lblStock.setVisible(false);
 			textFieldStock.setVisible(false);
 		}
-		
+
 		// price section
 		JLabel lblPrice = new JLabel("Precio producto:");
 		lblPrice.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblPrice.setBounds(33, 90, 119, 19);
 		contentPanel.add(lblPrice);
+
 		textFieldPrice = new JTextField();
 		textFieldPrice.setHorizontalAlignment(SwingConstants.RIGHT);
 		textFieldPrice.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		textFieldPrice.setBounds(169, 90, 136, 25);
 		contentPanel.add(textFieldPrice);
 		textFieldPrice.setColumns(10);
+
 		if (option == Constants.OPTION_ADD_PRODUCT) {
 			lblPrice.setVisible(true);
-			textFieldPrice.setVisible(true);			
-		}else {
+			textFieldPrice.setVisible(true);
+		} else {
 			lblPrice.setVisible(false);
 			textFieldPrice.setVisible(false);
 		}
-		
-		
+
 		{
 			JPanel buttonPane = new JPanel();
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
+
 			{
 				okButton = new JButton("OK");
 				okButton.setActionCommand("OK");
@@ -135,6 +131,7 @@ public class ProductView extends JDialog implements ActionListener{
 				getRootPane().setDefaultButton(okButton);
 				okButton.addActionListener(this);
 			}
+
 			{
 				cancelButton = new JButton("Cancel");
 				cancelButton.setActionCommand("Cancel");
@@ -146,78 +143,98 @@ public class ProductView extends JDialog implements ActionListener{
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
+
 		if (e.getSource() == okButton) {
 			Product product;
+
 			switch (this.option) {
+
 			case Constants.OPTION_ADD_PRODUCT:
 				// check product does not exist
 				product = shop.findProduct(textFieldName.getText());
-				
+
 				if (product != null) {
-					JOptionPane.showMessageDialog(null, "Producto ya existe ", "Error",
+					JOptionPane.showMessageDialog(null,
+							"Producto ya existe ", "Error",
 							JOptionPane.ERROR_MESSAGE);
-					
+
 				} else {
-					product = new Product(textFieldName.getText(), 
-							new Amount(Double.parseDouble(textFieldPrice.getText())) ,
+					product = new Product(
+							textFieldName.getText(),
+							new Amount(Double.parseDouble(textFieldPrice.getText())),
 							true,
 							Integer.parseInt(textFieldStock.getText()));
+
 					shop.addProduct(product);
-					JOptionPane.showMessageDialog(null, "Producto añadido ", "Information",
+
+					JOptionPane.showMessageDialog(null,
+							"Producto añadido ", "Information",
 							JOptionPane.INFORMATION_MESSAGE);
+
 					// release current screen
-					dispose();	
+					dispose();
 				}
-				
+
 				break;
-				
+
 			case Constants.OPTION_ADD_STOCK:
 				// check product exists
 				product = shop.findProduct(textFieldName.getText());
-				
+
 				if (product == null) {
-					JOptionPane.showMessageDialog(null, "Producto no existe ", "Error",
+					JOptionPane.showMessageDialog(null,
+							"Producto no existe ", "Error",
 							JOptionPane.ERROR_MESSAGE);
-					
-				} else {					
-					product.setStock(product.getStock() + Integer.parseInt(textFieldStock.getText()));
-					JOptionPane.showMessageDialog(null, "Stock actualizado ", "Information",
+
+				} else {
+					product.setStock(product.getStock()
+							+ Integer.parseInt(textFieldStock.getText()));
+
+					// MODIFICACIÓN 5.a.i
+					shop.updateProduct(product);
+
+					JOptionPane.showMessageDialog(null,
+							"Stock actualizado ", "Information",
 							JOptionPane.INFORMATION_MESSAGE);
+
 					// release current screen
-					dispose();	
+					dispose();
 				}
-				
+
 				break;
-				
+
 			case Constants.OPTION_REMOVE_PRODUCT:
 				// check product exists
 				product = shop.findProduct(textFieldName.getText());
-				
+
 				if (product == null) {
-					JOptionPane.showMessageDialog(null, "Producto no existe ", "Error",
+					JOptionPane.showMessageDialog(null,
+							"Producto no existe ", "Error",
 							JOptionPane.ERROR_MESSAGE);
-					
-				} else {					
-					shop.getInventory().remove(product);
-					JOptionPane.showMessageDialog(null, "Producto eliminado", "Information",
+
+				} else {
+
+					// MODIFICACIÓN 5.a.ii
+					shop.deleteProduct(product);
+
+					JOptionPane.showMessageDialog(null,
+							"Producto eliminado", "Information",
 							JOptionPane.INFORMATION_MESSAGE);
+
 					// release current screen
-					dispose();	
+					dispose();
 				}
-				
+
 				break;
 
 			default:
 				break;
 			}
-			
 		}
-		
+
 		if (e.getSource() == cancelButton) {
 			// release current screen
-			dispose();			
-		}		
+			dispose();
+		}
 	}
-
 }
